@@ -1,6 +1,6 @@
 Using CsvHelper is really easy. It's default settings are setup for the most common scenarios.
 
-h2. Reading
+## Reading
 
 Actors.csv
     Id,FirstName,LastName
@@ -8,6 +8,16 @@ Actors.csv
     2,Matt,Damon
     3,Christian,Bale
 
-var reader = new CsvReader( File.OpenRead( "Actors.csv" ) );
+Actor.cs (custom class object that represents an actor)
+    public class Actor
+    {
+        public int Id { get; set; }
+        public string FirstName { get; set; }
+        public string LastName { get; set; }
+    }
 
-h2. Writing
+Reading the CSV file using CsvHelper:
+    var csvReader = new CsvReader( File.OpenRead( "Actors.csv" ) );
+    var actorsList = csvReader.GetRecords<Actor>();
+
+## Writing
