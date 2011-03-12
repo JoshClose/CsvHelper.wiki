@@ -1,5 +1,0 @@
-Using CsvHelper is really easy. It's default settings are setup for the most common scenarios.
-
-h2. Reading
-
-h2. Writing
