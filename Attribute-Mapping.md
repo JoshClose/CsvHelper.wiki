@@ -1,13 +1,13 @@
 To map custom class properties to CSV fields, you can use the `CsvFieldAttribute`.
 
-**CSV File:**
+**CSV File**
 
     String Field,Guid Field,Int Field
     row 1,11111111-1111-1111-1111-111111111111,1
     row 2,22222222-2222-2222-2222-222222222222,2
     row 3,33333333-3333-3333-3333-333333333333,3
 
-**Mapping By Field Names:**
+**Mapping By Field Names**
 
 You can map class properties to CSV fields using the header names.
 
@@ -23,7 +23,7 @@ You can map class properties to CSV fields using the header names.
         public int IntProperty { get; set; }
     }
 
-**Mapping By Indexes:**
+**Mapping By Indexes**
 
 You can map class properties to CSV fields using the index of the field.
 
