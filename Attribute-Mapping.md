@@ -55,3 +55,19 @@ If you want a property to be skipping when reading or writing, ignore the field.
         public Guid GuidProperty { get; set; }
     }
 
+**Using Custom Type Converters**
+
+If you have a type that can't be automatically converted, you can use a custom type converter.
+
+    public class CustomClass
+    {
+        [CsvField( Index = 0 )]
+        public string StringProperty { get; set; }
+
+        [CsvField( Index = 1 )]
+        public Guid GuidProperty { get; set; }
+
+        [CsvField( Index = 2 )]
+        [TypeConverter( typeof( MyCustomTypeConverter ) )]
+        public int IntProperty { get; set; }
+    }
