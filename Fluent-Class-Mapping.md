@@ -59,3 +59,15 @@ If you want a property to be skipping when reading or writing, ignore the field.
     }
 
 **Using Custom Type Converters**
+
+If you have a type that can't be automatically converted, you can use a custom type converter.
+
+    public sealed class CustomClassMap : CsvClassMap<CustomClass>
+    {
+        public CustomClassMap()
+        {
+            Map( m => m.StringProperty ).Index( 0 );
+            Map( m => m.GuidProperty ).Index( 1 );
+            Map( m => m.IntProperty ).Index( 2 ).TypeConverter<MyCustomTypeConverter>();
+        }
+    }
