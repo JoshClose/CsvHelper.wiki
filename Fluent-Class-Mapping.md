@@ -1,13 +1,13 @@
 You can map custom class properties to CSV fields using a separate class mapping file. This is useful if you don't have control over the classes you need to read and write with.
 
-**CSV File:**
+**CSV File**
 
     String Field,Guid Field,Int Field
     row 1,11111111-1111-1111-1111-111111111111,1
     row 2,22222222-2222-2222-2222-222222222222,2
     row 3,33333333-3333-3333-3333-333333333333,3
 
-**Custom Class:**
+**Custom Class**
 
     public class CustomClass
     {
@@ -16,7 +16,7 @@ You can map custom class properties to CSV fields using a separate class mapping
         public int IntProperty { get; set; }
     }
 
-**Mapping By Field Names:**
+**Mapping By Field Names**
 
 You can map class properties to CSV fields using the header names.
 
@@ -57,3 +57,5 @@ If you want a property to be skipping when reading or writing, ignore the field.
             Map( m => m.IntProperty ).Ignore();
         }
     }
+
+**Using Custom Type Converters**
