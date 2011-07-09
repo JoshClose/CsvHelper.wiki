@@ -39,3 +39,15 @@ You can map custom class properties to CSV fields using a separate class mapping
             Map( m => m.GuidProperty ).Index( 1 );
         }
     }
+
+**Ignoring Properties**
+
+    public sealed class CustomClassMap : CsvClassMap<CustomClass>
+    {
+        public CustomClassMap()
+        {
+            Map( m => m.StringProperty ).Index( 0 );
+            Map( m => m.GuidProperty ).Ignore();
+            Map( m => m.IntProperty ).Ignore();
+        }
+    }
