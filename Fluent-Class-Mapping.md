@@ -1,0 +1,1 @@
+If you don't have control over the classes you need to read a CSV
