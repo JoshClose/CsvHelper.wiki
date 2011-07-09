@@ -3,9 +3,9 @@ To map custom class properties to CSV fields, you can use the `CsvFieldAttribute
 **CSV File:**
 
     String Field,Guid Field,Int Field
-    row 1,1111,1
-    row 2,2222,2
-    row 3,3333,3
+    row 1,11111111-1111-1111-1111-111111111111,1
+    row 2,22222222-2222-2222-2222-222222222222,2
+    row 3,33333333-3333-3333-3333-333333333333,3
 
 **Mapping By Field Names:**
 
