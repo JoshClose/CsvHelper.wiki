@@ -1,0 +1,55 @@
+**CSV File:**
+
+    String Field,Guid Field,Int Field
+    row 1,1111,1
+    row 2,2222,2
+    row 3,3333,3
+
+**Mapping By Field Names:**
+
+You can map class properties to CSV fields using the header names.
+
+    public class CustomClass
+    {
+        [CsvField( Name = "String Field" )]
+        public string StringProperty { get; set; }
+
+        [CsvField( Name = "Guid Field" )]
+        public Guid GuidProperty { get; set; }
+
+        [CsvField( Name = "Int Field" )]
+        public int IntProperty { get; set; }
+    }
+
+**Mapping By Indexes:**
+
+You can map class properties to CSV fields using the index of the field.
+
+    public class CustomClass
+    {
+        [CsvField( Index = 0 )]
+        public string StringProperty { get; set; }
+
+        [CsvField( Index = 2 )]
+        public int IntProperty { get; set; }
+
+        [CsvField( Index = 1 )]
+        public Guid GuidProperty { get; set; }
+    } 
+
+**Ignoring Properties**
+
+If you want a property to be skipping when reading or writing, ignore the field.
+
+    public class CustomClass
+    {
+        [CsvField( Index = 0 )]
+        public string StringProperty { get; set; }
+
+        [CsvField( Ignore = true )]
+        public int IntProperty { get; set; }
+
+        [CsvField( Index = 1 )]
+        public Guid GuidProperty { get; set; }
+    }
+
