@@ -1,3 +1,5 @@
+To map custom class properties to CSV fields, you can use the `CsvFieldAttribute`.
+
 **CSV File:**
 
     String Field,Guid Field,Int Field
