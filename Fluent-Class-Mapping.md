@@ -18,6 +18,8 @@ You can map custom class properties to CSV fields using a separate class mapping
 
 **Mapping By Field Names:**
 
+You can map class properties to CSV fields using the header names.
+
     public sealed class CustomClassMap : CsvClassMap<CustomClass>
     {
         public CustomClassMap()
@@ -30,6 +32,8 @@ You can map custom class properties to CSV fields using a separate class mapping
 
 **Mapping By Indexes**
 
+You can map class properties to CSV fields using the index of the field.
+
     public sealed class CustomClassMap : CsvClassMap<CustomClass>
     {
         public CustomClassMap()
@@ -41,6 +45,8 @@ You can map custom class properties to CSV fields using a separate class mapping
     }
 
 **Ignoring Properties**
+
+If you want a property to be skipping when reading or writing, ignore the field.
 
     public sealed class CustomClassMap : CsvClassMap<CustomClass>
     {
