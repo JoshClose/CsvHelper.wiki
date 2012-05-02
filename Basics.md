@@ -20,13 +20,13 @@ Here is a little setup data.
     }
 
 ## Reading
-**Reading the CSV file using CsvHelper:**
+**Reading the CSV file using CsvReader:**
 
-    var csv = new CsvHelper( File.OpenRead( "Actors.csv" ) );
-    var actorsList = csv.Reader.GetRecords<Actor>();
+    var csv = new CsvReader( new StreamReader( "Actors.csv" ) );
+    var actorsList = csv.GetRecords<Actor>();
 
 ## Writing
 **Writing to a CSV file.**
 
-    var csv = new CsvHelper( File.OpenWrite( "Actors.csv" ) );
+    var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) );
     csv.Writer.WriteRecords( actorsList );
