@@ -38,7 +38,7 @@ It's pretty easy, as you see in the example:
       }
     }
 
-The class transforms a string like "12.06.2012 s10:12:34" (is't the dd.mm.yyyy format) into a DateTime object by eliminating the "s" before parsing the string. Don't ask why, only on word: legacy... :-)
+The class transforms a string like "12.06.2012 s10:12:34" (is't the dd.mm.yyyy format) into a DateTime object by eliminating the "s" before parsing the string. Don't ask why, only one word: legacy... :-)
 
 In version 1.4 of CsvHelper the culture and context variable are both null. If need access to the current culture, you have to insert the line
 `culture = System.Globalization.CultureInfo.CurrentCulture;`
