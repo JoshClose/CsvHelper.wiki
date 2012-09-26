@@ -27,7 +27,7 @@ It's pretty easy, as you see in the example:
       public override object ConvertFrom(ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value)
       {
         DateTime newDate = default(System.DateTime);
-        DateTime.TryParse(((string)value).Replace("s", ""), out newDate) 
+        DateTime.TryParse(((string)value).Replace("s", ""), out newDate);
         return newDate;
       }
 
