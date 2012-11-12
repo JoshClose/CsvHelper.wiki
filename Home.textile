@@ -1,6 +1,4 @@
-CsvHelper is a fast and light-weight library for reading and writing CSV files with .NET. It supports reading and writing of custom class objects. CsvHelper requires .NET 4.0 or above.
-
-.NET 3.5 users can use CsvHelper 1.2. http://nuget.org/packages/CsvHelper/1.2.0
+CsvHelper is a fast and light-weight library for reading and writing CSV files with .NET. It supports reading and writing of custom class objects.
 
 [[Basics]]
 [[Attribute Mapping]]
