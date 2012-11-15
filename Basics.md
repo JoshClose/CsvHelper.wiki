@@ -23,6 +23,7 @@ Here is a little setup data.
 **Reading the CSV file using CsvReader:**
 
     var csv = new CsvReader( new StreamReader( "Actors.csv" ) );
+    csv.Read();
     var actorsList = csv.GetRecords<Actor>();
 
 ## Writing
