@@ -1,47 +1,72 @@
-If you need a custom TypeConverter or want more control over the type conversion, you can write your own converter. Everything you need is inheriting your class from TypeConverter-class, which can be found in the System.ComponentModel namespace (see http://msdn.microsoft.com/en-en/library/92580th5.aspx).
+If you want to be able to control the type conversion when reading and writing records, you can create your own `CsvHelper.TypeConversion.ITypeConverter`.
 
-These are the steps to perform:
+Here is an example of the built in BooleanConverter:
 
-1. Import the System.ComponentModel namespace
-2. Inherit your class from Typeconverter
-3. Implement the 4 methods CanConvertForm, CanConvertTo, ConvertFrom and ConvertTo
+```C#
+using System.Globalization;
 
-It's pretty easy, as you see in the example:
+namespace CsvHelper.TypeConversion
+{
+	/// <summary>
+	/// Converts a Boolean to and from a string.
+	/// </summary>
+	public class BooleanConverter : DefaultTypeConverter
+	{
+		/// <summary>
+		/// Converts the string to an object.
+		/// </summary>
+		/// <param name="culture">The culture used when converting.</param>
+		/// <param name="text">The string to convert to an object.</param>
+		/// <returns>The object created from the string.</returns>
+		public override object ConvertFromString( CultureInfo culture, string text )
+		{
+			bool b;
+			if( bool.TryParse( text, out b ) )
+			{
+				return b;
+			}
 
-    using System;
-    using System.ComponentModel;
+			short sh;
+			if( short.TryParse( text, out sh ) )
+			{
+				if( sh == 0 )
+				{
+					return false;
+				}
+				if( sh == 1 )
+				{
+					return true;
+				}
+			}
 
-    public class DateConverter : TypeConverter
-    {
+			var t = ( text ?? string.Empty ).Trim();
+			if( culture.CompareInfo.Compare( "yes", t, CompareOptions.IgnoreCase ) == 0 ||
+				culture.CompareInfo.Compare( "y", t, CompareOptions.IgnoreCase ) == 0 )
+			{
+				return true;
+			}
 
-      public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
-      {
-        return sourceType == typeof(string);
-      }
+			if( culture.CompareInfo.Compare( "no", t, CompareOptions.IgnoreCase ) == 0 ||
+				culture.CompareInfo.Compare( "n", t, CompareOptions.IgnoreCase ) == 0 )
+			{
+				return true;
+			}
 
-      public override bool CanConvertTo(ITypeDescriptorContext context, Type destinationType)
-      {
-        return destinationType == typeof(System.DateTime);
-      }
+			return base.ConvertFromString( culture, text );
+		}
 
-      public override object ConvertFrom(ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value)
-      {
-        DateTime newDate = default(System.DateTime);
-        DateTime.TryParse(((string)value).Replace("s", ""), out newDate);
-        return newDate;
-      }
-
-      public override object ConvertTo(ITypeDescriptorContext context, System.Globalization.CultureInfo culture, object value, Type destinationType)
-      {
-        DateTime oldDate = (System.DateTime)value;
-        return oldDate.ToString();
-      }
-    }
-
-The class transforms a string like "12.06.2012 s10:12:34" (it's the dd.mm.yyyy format) into a DateTime object by eliminating the "s" before parsing the string. Don't ask why, only one word: legacy... :-)
-
-In version 1.4 of CsvHelper the culture and context variable are both null. If need access to the current culture, you have to insert the line
-`culture = System.Globalization.CultureInfo.CurrentCulture;`
-into the ConvertFrom and/or ConvertTo method.
-
-Christian - half.evil
+		/// <summary>
+		/// Determines whether this instance [can convert from] the specified type.
+		/// </summary>
+		/// <param name="type">The type.</param>
+		/// <returns>
+		///   <c>true</c> if this instance [can convert from] the specified type; otherwise, <c>false</c>.
+		/// </returns>
+		public override bool CanConvertFrom( System.Type type )
+		{
+			// We only care about strings.
+			return type == typeof( string );
+		}
+	}
+}
+```
