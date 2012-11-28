@@ -1,7 +1,6 @@
 If you want to be able to control the type conversion when reading and writing records, you can create your own `CsvHelper.TypeConversion.ITypeConverter`.
 
 Here is an example of the built in BooleanConverter:
-
 ```C#
 using System.Globalization;
 
@@ -69,4 +68,15 @@ namespace CsvHelper.TypeConversion
 		}
 	}
 }
+```
+
+Using the type converter with attribute mapping.
+```C#
+[CsvHelper.TypeConversion.TypeConverter( typeof( MySpecialConverter ) )]
+public MyObject MyObjectProperty { get; set; }
+```
+
+Using the type converter with fluent mapping.
+```C#
+Map( m => m.MyObjectProperty ).TypeConverter<MySpecialConverter>();
 ```
