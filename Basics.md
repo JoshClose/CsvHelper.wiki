@@ -4,7 +4,7 @@ Here is a little setup data.
 
 **Actors.csv:**
 
-```c#
+```csv
 Id,FirstName,LastName  
 1,Arnold,Schwarzenegger  
 2,Matt,Damon  
@@ -25,11 +25,15 @@ public class Actor
 ## Reading
 **Reading the CSV file using CsvReader:**
 
-    var csv = new CsvReader( new StreamReader( "Actors.csv" ) );
-    var actorsList = csv.GetRecords<Actor>();
+```c#
+var csv = new CsvReader( new StreamReader( "Actors.csv" ) );
+var actorsList = csv.GetRecords<Actor>();
+```
 
 ## Writing
 **Writing to a CSV file.**
 
-    var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) );
-    csv.WriteRecords( actorsList );
+```C#
+var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) );
+csv.WriteRecords( actorsList );
+```
