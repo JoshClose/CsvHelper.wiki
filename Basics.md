@@ -29,4 +29,4 @@ Here is a little setup data.
 **Writing to a CSV file.**
 
     var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) );
-    csv.Writer.WriteRecords( actorsList );
+    csv.WriteRecords( actorsList );
