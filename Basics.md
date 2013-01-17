@@ -34,6 +34,8 @@ var actorsList = csv.GetRecords<Actor>();
 **Writing to a CSV file.**
 
 ```C#
-var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) );
-csv.WriteRecords( actorsList );
+using (var csv = new CsvWriter( new StreamWriter( "Actors.csv" ) )) 
+{
+    csv.WriteRecords( actorsList );
+}
 ```
