@@ -7,3 +7,4 @@ CsvHelper is a fast and light-weight library for reading and writing CSV files w
 [[Custom TypeConverter]]
 
 [[2.0 Changes]]
+[[Change Log]]
