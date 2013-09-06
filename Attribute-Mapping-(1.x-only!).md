@@ -1,3 +1,6 @@
+**Please note, this functionality was removed in version 2.0, please see [Fluent Class Mapping](Fluent-Class-Mapping)**
+***
+
 To map custom class properties to CSV fields, you can use the `CsvFieldAttribute`.
 
 **CSV File**
