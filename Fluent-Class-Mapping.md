@@ -76,7 +76,9 @@ If you have a type that can't be automatically converted, you can use a custom t
 
 The following example demonstrates how to use a class mapping by adding it to the Configuration.ClassMapping property.
 
-	CsvHelper csv = new CsvHelper(File.OpenRead("data.csv"));
-	csv.Configuration.ClassMapping<CustomClassMap, CustomClass>();
-
-	IEnumerable<CustomClass> data = csv.Reader.GetRecords<CustomClass>();
+	using (CsvHelper csv = new CsvReader(File.OpenText("data.csv")))
+	{
+		csv.Configuration.RegisterClassMap<CustomClassMap>();
+	
+		IEnumerable<CustomClass> data = csv.GetRecords<CustomClass>();
+	}
